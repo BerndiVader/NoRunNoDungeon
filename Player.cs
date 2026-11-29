@@ -245,7 +245,7 @@ public class Player : KinematicBody2D
         
         UpdatePlayerState();
 
-        if(currentState==PLAYER_STATE.floating)
+        if(currentState==PLAYER_STATE.floating||load!=null)
         {
             ActivateWeapon(false);
         }
