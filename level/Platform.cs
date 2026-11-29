@@ -1,7 +1,7 @@
 using Godot;
 using System.Linq;
 
-public class Platform : StaticBody2D,ISwitchable
+public class Platform : StaticBody2D,ISwitchable,IRideable
 {
 
     private static readonly Shader HIDE_SHADER=ResourceLoader.Load<Shader>("res://shaders/HideGhost.gdshader");
@@ -51,6 +51,7 @@ public class Platform : StaticBody2D,ISwitchable
     private bool isHiding;
     private bool wasActive=false;
 
+    public Platform RidingPlatform=>this;
 
     public override void _Ready()
     {

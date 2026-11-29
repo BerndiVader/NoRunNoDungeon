@@ -41,14 +41,14 @@ public class PhysicsBlock : PhysicsObject
         for(int i=0;i<slides;i++)
         {
             var collision=GetSlideCollision(i);
-            if(collision.Collider is Platform platform&&collision.Normal.y<-0.9f)
+            if(collision.Collider is IRideable rideable&&collision.Normal.y<-0.9f)
             {
-                riding=platform;
+                riding=rideable.RidingPlatform;
                 ridingFrames=0;
                 contact=true;
             }
         }
-        if(!contact&&riding!=null&&++ridingFrames>3)
+        if(!contact&&riding!=null&&++ridingFrames>16)
         {
             riding=null;
         }

@@ -1,12 +1,17 @@
 using Godot;
 using System;
 
-public class PhysicsBlockExt : PhysicsObject
+public class PhysicsBlockExt : PhysicsObject,IRideable
 {
     [Export] protected float STOP_FORCE=1300f;
     [Export] protected bool CARRIEABLE=true;
 
-    private readonly Vector2 UP_DIRECTION=new Vector2(8f,8f);
+    protected readonly Vector2 UP_DIRECTION=new Vector2(8f,8f);
+    protected readonly Vector2 SNAP=new Vector2(0f,16f);
+
+    protected Platform riding;
+    protected int ridingFrames;    
+
     private CollisionShape2D collision;
     private StaticBody2D staticBody;
     private bool carried=false;
@@ -14,6 +19,7 @@ public class PhysicsBlockExt : PhysicsObject
 
     public bool Carrieable=>CARRIEABLE;
     public Vector2 Size=>((RectangleShape2D)collision.Shape).Extents*2f;
+    public Platform RidingPlatform=>riding;
 
     public override void _Ready()
     {
@@ -33,47 +39,70 @@ public class PhysicsBlockExt : PhysicsObject
         notifier2D.Rotation=Rotation;
     }
 
+    public override void _Draw()
+    {
+        if(ResourceUtils.DEBUG_EXT)
+        {
+            DrawSetTransform(Vector2.Zero,0,new Vector2(0.25f,0.25f));
+
+            DrawString(
+                HUD.instance.GetFont("font"),
+                new Vector2(-10f,-40f),
+                $"{riding!=null}"
+            );
+        }
+    }
+
     public override void _PhysicsProcess(float delta)
     {
         Navigation(delta);
+
+        if(ResourceUtils.DEBUG_EXT)
+        {
+            Update();
+        }        
     }
 
-    private void Navigation(float delta)
+    protected virtual void Navigation(float delta)
     {
         velocity+=GRAVITY*delta;
-        velocity=MoveAndSlideWithSnap(velocity,Vector2.Zero,UP_DIRECTION,true,4,0f,true);
-        
+        velocity=MoveAndSlideWithSnap(velocity,SNAP,UP_DIRECTION,true,4,0f,true);
+
         int slides=GetSlideCount();
-        if(slides>0)
+        bool contact=false;
+        
+        for(int i=0;i<slides;i++)
         {
-            for(int i=0;i<slides;i++)
+            var collision=GetSlideCollision(i);
+            if(collision.Normal.y>=-0.9f) continue;
+
+            if(collision.Collider is IRideable rideable&&rideable.RidingPlatform!=null)
             {
-                var collision=GetSlideCollision(i);
-                if(collision.Collider is Platform platform&&collision.Normal==Vector2.Up)
-                {
-                    velocity.x=platform.Velocity.x;
-                }
-                else
-                {
-                    velocity=StopX(velocity,delta);
-                }
-            }    
+                riding=rideable.RidingPlatform;
+                ridingFrames=0;
+                contact=true;
+            }
+        }
+
+        if(!contact&&riding!=null&&++ridingFrames>3)
+        {
+            riding=null;
+        }
+        if(riding!=null)
+        {
+            velocity.x=riding.Velocity.x;
         }
         else
         {
-            velocity=StopX(velocity,delta);
+            StopX(delta);
         }
 
     }
 
-    private Vector2 StopX(Vector2 velocity,float delta)
+    protected virtual void StopX(float delta)
     {
-        float xLength=Mathf.Abs(velocity.x)-(STOP_FORCE*delta);
-        if(xLength<0f) {
-            xLength=0f;
-        }
-        velocity.x=xLength*Mathf.Sign(velocity.x);
-        return velocity;
+        velocity.x=Mathf.Max(Mathf.Abs(velocity.x)-STOP_FORCE*delta,0f)*Mathf.Sign(velocity.x);
+
     }
 
     public void Place(Vector2 position)

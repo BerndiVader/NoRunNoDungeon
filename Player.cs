@@ -191,7 +191,7 @@ public class Player : KinematicBody2D
             DrawString(
                 HUD.instance.GetFont("font"),
                 new Vector2(-10f,-40f),
-                $"{Velocity}"
+                $"{platformSpeed}"
             );
         }
     }
@@ -472,9 +472,13 @@ public class Player : KinematicBody2D
                     justJumped=jumping=true;
                 }
                 
-                if(sa<0.785f&&collision.Collider is Platform platform)
+                if(sa<0.785f)
                 {
-                    platformSpeed=platform.Velocity;
+                    IRideable rideable=collision.Collider as IRideable??(collision.Collider as StaticBody2D)?.GetParent() as IRideable;
+                    if(rideable?.RidingPlatform!=null)
+                    {
+                        platformSpeed=rideable.RidingPlatform.Velocity;
+                    }
                 }
             }
 
