@@ -10,6 +10,8 @@ public class HUD : Control
     private HBoxContainer lives;
     private Label distance;
     private TextureProgress dash;
+    private Label prisoners;
+    private Label savedPrisoners;
     private Label coins;
     private Label currentLevel;
     private Label levelsLeft;
@@ -24,12 +26,15 @@ public class HUD : Control
         lives=GetNode<HBoxContainer>("Lives");
         distance=GetNode<HBoxContainer>("Distance").GetNode<Label>("Yards");
         dash=GetNode<HBoxContainer>("Modifiers").GetNode<TextureProgress>("Dash");
+        prisoners=GetNode<HBoxContainer>("Modifiers").GetNode<Label>("Prisoners");
+        savedPrisoners=GetNode<HBoxContainer>("Values").GetNode<Label>("SavedPrisoners");
         coins=GetNode<HBoxContainer>("Values").GetNode<Label>("Coins");
         currentLevel=GetNode<HBoxContainer>("Values").GetNode<Label>("CurrentLevel");
         levelsLeft=GetNode<HBoxContainer>("Values").GetNode<Label>("LevelsLeft");
 
         PopulateLives();
         PopulateDistance();
+        PopulatePrisoners();
     }
 
     public void UpdateDistance(float dist)
@@ -51,12 +56,23 @@ public class HUD : Control
     }
     public void UpdateCoins(int amount)
     {
-        coins.Text=amount.ToString("D4");
+        coins.Text=amount.ToString("D3");
     }
     public void UpdateCurrentLevel(string name)
     {
         currentLevel.Text=name;
         levelsLeft.Text=World.instance.levels.Count.ToString("D3");
+    }
+
+    public void UpdatePrisoners()
+    {
+        prisoners.Text=Player.instance?.prisoners+" of "+World.level?.cages.ToString();
+        savedPrisoners.Text=World.instance.overall_prisoners.ToString("D3");
+    }
+
+    private void PopulatePrisoners()
+    {
+        UpdatePrisoners();
     }
 
     private void PopulateLives()
@@ -77,6 +93,14 @@ public class HUD : Control
     private void PopulateDistance()
     {
         distance.Text="0 meters";
+    }
+
+    public override void _ExitTree()
+    {
+        if(instance==this)
+        {
+            instance=null;
+        }
     }
 
 }

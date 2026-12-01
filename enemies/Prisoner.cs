@@ -15,7 +15,7 @@ public class Prisoner : KinematicMonster
         base._Ready();
         staticBody.QueueFree();
 
-        CollisionMask=2u;
+        CollisionMask=4342;
 
 		SetSpawnFacing();
 		OnIdle();
@@ -65,7 +65,7 @@ public class Prisoner : KinematicMonster
         else if(wasOnScreen)
         {
             wasOnScreen=false;
-            CallDeferred("queue_free");
+            OnScreenExited();
         }
 
 		velocity+=force*delta;
@@ -111,6 +111,16 @@ public class Prisoner : KinematicMonster
 
     protected override void OnScreenExited()
     {
+        if(IsQueuedForDeletion())
+        {
+           return; 
+        }
+
+        if(health>0f&&World.state>Gamestate.DIEING)
+        {
+            Player.instance.prisoners++;
+            HUD.instance.UpdatePrisoners();
+        }
         CallDeferred("queue_free");
     }
 

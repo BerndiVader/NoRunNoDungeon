@@ -178,7 +178,7 @@ tracks/3/keys = {
 
 [node name="Prisoner" type="KinematicBody2D"]
 position = Vector2( 0, -1 )
-collision_mask = 18
+collision_mask = 4342
 script = ExtResource( 2 )
 RIDEABLE = false
 DESTORYABLE = false

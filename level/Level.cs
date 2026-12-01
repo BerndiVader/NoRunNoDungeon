@@ -17,6 +17,8 @@ public class Level : TileMap
     public Settings DEFAULT_SETTING;
     public Stack<Settings>modifiers=new Stack<Settings>();
 
+    public int cages;
+
     public override void _Ready()
     {
         SetProcess(false);
@@ -57,9 +59,25 @@ public class Level : TileMap
         settings=new Settings(this,settingsList);
         DEFAULT_SETTING=new Settings(this,settingsList);
         settings.Set();
+
+        CountCages();
     }
 
-    public void FreeLevel() 
+    public void CountCages()
+    {
+        foreach(Node node in GetChildren())
+        {
+            if(node is Placeholder placeholder)
+            {
+                if(placeholder.Name.StartsWith("Cage"))
+                {
+                    cages++;
+                }
+            }
+        }
+    }
+
+    public override void _ExitTree()
     {
         if(!IsQueuedForDeletion())
         {
@@ -75,6 +93,11 @@ public class Level : TileMap
             }
             CallDeferred("queue_free");
         }
+    }
+
+    public void FreeLevel()
+    {
+        _ExitTree();
     }
 
     public void Terraform(Vector2 delta)

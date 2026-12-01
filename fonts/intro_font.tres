@@ -5,5 +5,4 @@ antialiased = false
 font_path = "res://fonts/m6x11.ttf"
 
 [resource]
-size = 32
 font_data = SubResource( 1 )

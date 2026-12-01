@@ -156,6 +156,7 @@ public class Player : KinematicBody2D
 
     private List<WEAPONS>weapons;
     private int coins=0;
+    public int prisoners=0;
 
     private AnimatedSprite animationController;
     public AnimatedSprite AnimationController=>animationController;
@@ -940,6 +941,14 @@ public class Player : KinematicBody2D
     public void RemoveBuff(WeakReference<Buff>weak)
     {
         buffs.Remove(weak);
+    }
+
+    public override void _ExitTree()
+    {
+        if(instance==this)
+        {
+            instance=null;
+        }
     }
 
 }

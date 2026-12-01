@@ -100,6 +100,7 @@ public class World : Node
 	private float overall_distance;
 	private float current_distance;
 	public int overall_coins;
+	public int overall_prisoners;
 
 	public readonly AudioStreamPlayer musicPlayer=new AudioStreamPlayer();
 
@@ -146,11 +147,13 @@ public class World : Node
 
 		overall_distance=current_distance=0f;
 		overall_coins=0;
+		overall_prisoners=0;
 
 		ResourceUtils.hud.Instance();
 		uiLayer.AddChild(HUD.instance);
 		HUD.instance.UpdateLives();
 		HUD.instance.UpdateCurrentLevel(currentLevelName);
+		HUD.instance.UpdatePrisoners();
 		
 		SetGamestate(Gamestate.RUNNING);
 	}
@@ -328,8 +331,12 @@ public class World : Node
 		Player.instance.SaveCoins();
 		Player.instance.ApplyCoins(0);
 		Player.instance.ClearBuffs();
+
+		Player.instance.prisoners=0;
+		HUD.instance.UpdatePrisoners();
 		
 		current_distance=0f;
+		
 		SetGamestate(Gamestate.RESTART);
 		renderer.RemoveChild(level);
 		if(!keepLevel)
@@ -358,6 +365,10 @@ public class World : Node
 	{
 		overall_distance+=current_distance;
 		current_distance=0f;
+
+		overall_prisoners+=Player.instance.prisoners;
+		Player.instance.prisoners=0;
+		HUD.instance.UpdatePrisoners();
 
 		overall_coins+=Player.instance.SaveCoins();
 
@@ -425,7 +436,7 @@ public class World : Node
 		{
 			cachedLevel.FreeLevel();
 		}
-		HUD.instance.QueueFree();
+		HUD.instance?.QueueFree();
 		input.Free();
 		instance=null;
 		QueueFree();
