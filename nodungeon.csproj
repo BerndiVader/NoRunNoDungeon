@@ -86,6 +86,7 @@
     <Compile Include="obstacles\LeverPhysics.cs" />
     <Compile Include="obstacles\PhysicsBlock.cs" />
     <Compile Include="obstacles\PhysicsBlockExt.cs" />
+    <Compile Include="obstacles\PrisonerExit.cs" />
     <Compile Include="obstacles\Rocks.cs" />
     <Compile Include="obstacles\FallingHammer.cs" />
     <Compile Include="obstacles\Saw.cs" />

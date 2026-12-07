@@ -52,6 +52,7 @@ rect_scale = Vector2( 0.45, 0.45 )
 [node name="Dash" type="TextureProgress" parent="Modifiers"]
 margin_right = 16.0
 margin_bottom = 38.0
+size_flags_vertical = 3
 value = 100.0
 texture_progress = ExtResource( 3 )
 
