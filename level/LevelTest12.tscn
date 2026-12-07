@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://level/tileset1.tres" type="TileSet" id=1]
 [ext_resource path="res://level/Level.cs" type="Script" id=2]
@@ -11,6 +11,7 @@
 [ext_resource path="res://placeholders/obstacles/SpikesUp.tscn" type="PackedScene" id=9]
 [ext_resource path="res://placeholders/obstacles/PhysicsBlockHolder.tscn" type="PackedScene" id=10]
 [ext_resource path="res://placeholders/monsters/ChestMimic.tscn" type="PackedScene" id=11]
+[ext_resource path="res://placeholders/obstacles/PrisonerExitHolder.tscn" type="PackedScene" id=12]
 
 [node name="TileMap" type="TileMap"]
 z_index = -1000
@@ -98,13 +99,16 @@ position = Vector2( 1204, 112 )
 position = Vector2( 1010, 84 )
 
 [node name="PhysicsBlockHolder2" parent="." instance=ExtResource( 10 )]
-position = Vector2( 1024, 60 )
+position = Vector2( 897, 89 )
 
 [node name="PhysicsBlockHolder3" parent="." instance=ExtResource( 10 )]
 position = Vector2( 1032, 84 )
 
 [node name="ChestMimic" parent="." instance=ExtResource( 11 )]
-position = Vector2( 912, 88 )
+position = Vector2( 968, 88 )
+
+[node name="PrisonerExitHolder" parent="." instance=ExtResource( 12 )]
+position = Vector2( 896, 64 )
 
 [editable path="ControlHolder"]
 [editable path="FreezeBuffHolder"]
@@ -113,3 +117,4 @@ position = Vector2( 912, 88 )
 [editable path="GateHolder2"]
 [editable path="CageHolder"]
 [editable path="SwordItemHolder"]
+[editable path="PrisonerExitHolder"]

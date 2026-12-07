@@ -18,9 +18,10 @@ __meta__ = {
 [node name="RichTextLabel" type="RichTextLabel" parent="."]
 process_priority = 5
 margin_left = 117.0
-margin_top = 85.0
-margin_right = 396.0
-margin_bottom = 206.0
+margin_top = 79.0
+margin_right = 256.0
+margin_bottom = 139.0
+rect_scale = Vector2( 2, 2 )
 custom_fonts/normal_font = ExtResource( 4 )
 bbcode_enabled = true
 bbcode_text = "[center][color=red]UP[/color] - start
