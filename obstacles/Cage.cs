@@ -81,11 +81,6 @@ public class Cage : KinematicMonster
             }
         }
 
-        if(USE_KEY&&Player.instance.input.JustAccept&&_lock.TryUnlock())
-        {
-            OnDamage();
-        }
-
         Navigation(delta);
     }
 

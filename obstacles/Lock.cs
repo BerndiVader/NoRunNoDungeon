@@ -42,6 +42,13 @@ public class Lock : Area2D,ILockable
         {
             return;
         }
+
+        if(Player.instance.input.JustAccept&&TryUnlock())
+        {
+            GetParent()?.EmitSignal("damage",this,0,false);
+            SetPhysicsProcess(false);
+            QueueFree();
+        }
     }
 
     public bool TryLock()
@@ -53,7 +60,11 @@ public class Lock : Area2D,ILockable
 
     public bool TryUnlock()
     {
-        if(!LOCKABLE||!active) return false;
+        if(!LOCKABLE||!active) 
+        {
+            return false;
+        }
+        
         locked=false;
         return true;
     }
