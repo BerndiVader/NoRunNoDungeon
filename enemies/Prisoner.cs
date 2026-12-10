@@ -118,8 +118,7 @@ public class Prisoner : KinematicMonster
 
         if(health>0f&&World.state>Gamestate.DIEING)
         {
-            Player.instance.prisoners++;
-            HUD.instance.UpdatePrisoners();
+            Player.instance.inventory.ApplyPrisoners(1);
         }
         CallDeferred("queue_free");
     }

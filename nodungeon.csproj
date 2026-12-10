@@ -65,6 +65,8 @@
     <Compile Include="gfx\TorchSprite.cs" />
     <Compile Include="IBuffDebuff.cs" />
     <Compile Include="IFraming.cs" />
+    <Compile Include="ILockable.cs" />
+    <Compile Include="Inventory.cs" />
     <Compile Include="IRideable.cs" />
     <Compile Include="io\JoypadInput.cs" />
     <Compile Include="ISwitchable.cs" />
@@ -84,6 +86,7 @@
     <Compile Include="obstacles\Hideables.cs" />
     <Compile Include="obstacles\Lever.cs" />
     <Compile Include="obstacles\LeverPhysics.cs" />
+    <Compile Include="obstacles\Lock.cs" />
     <Compile Include="obstacles\PhysicsBlock.cs" />
     <Compile Include="obstacles\PhysicsBlockExt.cs" />
     <Compile Include="obstacles\PrisonerExit.cs" />

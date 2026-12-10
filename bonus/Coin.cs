@@ -26,6 +26,6 @@ public class Coin : Bonus
 
     public override void Apply(Player player)
     {
-        player.ApplyCoins(VALUE);
+        player.inventory.ApplyCoins(VALUE);
     }
 }

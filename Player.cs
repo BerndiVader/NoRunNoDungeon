@@ -154,9 +154,7 @@ public class Player : KinematicBody2D
 
     public Input input=new Input();
 
-    private List<WEAPONS>weapons;
-    private int coins=0;
-    public int prisoners=0;
+    public Inventory inventory;
 
     private AnimatedSprite animationController;
     public AnimatedSprite AnimationController=>animationController;
@@ -175,6 +173,7 @@ public class Player : KinematicBody2D
     public Player() : base()
     {
         instance=this;
+        inventory=new Inventory();
     }
 
     public void SoftReset()
@@ -221,11 +220,6 @@ public class Player : KinematicBody2D
         jumpParticles=ResourceUtils.particles[(int)PARTICLES.JUMP].Instance<JumpParticles>();
         AddChild(jumpParticles);
         jumpParticles.Stop();
-
-        weapons=new List<WEAPONS>
-        {
-            WEAPONS.SWORD
-        };
 
         AddToGroup(GROUPS.PLAYERS.ToString());
         ZIndex=2;
@@ -871,24 +865,6 @@ public class Player : KinematicBody2D
             dust.Offset*=offset;
             World.level.AddChild(dust);
         }
-    }
-
-    public void ApplyCoins(int amount)
-    {
-        coins+=amount;
-        HUD.instance.UpdateCoins(World.instance.overall_coins+coins);
-    }
-
-    public int SaveCoins()
-    {
-        int amount=coins;
-        coins=0;
-        return amount;
-    }
-
-    public int GetCoins()
-    {
-        return coins;
     }
  
     public void Teleport(bool teleport)

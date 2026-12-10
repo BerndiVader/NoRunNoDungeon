@@ -83,7 +83,7 @@ public class Hitables : Area2D
                             World.level.AddChild(particles);
                             Renderer.instance.Shake(1.5f);
                             Renderer.instance.PlaySfx(BONUS_FX,GlobalPosition);
-                            player.ApplyCoins(1);
+                            player.inventory.ApplyCoins(1);
                             CallDeferred("queue_free");
                         }
                         active=false;

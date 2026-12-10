@@ -153,7 +153,7 @@ public class World : Node
 		uiLayer.AddChild(HUD.instance);
 		HUD.instance.UpdateLives();
 		HUD.instance.UpdateCurrentLevel(currentLevelName);
-		HUD.instance.UpdatePrisoners();
+		HUD.instance.UpdatePrisoners(0);
 		
 		SetGamestate(Gamestate.RUNNING);
 	}
@@ -242,7 +242,10 @@ public class World : Node
 	{
 		if(level.IsInsideTree())
 		{
-			Player.instance.ApplyCoins(0);
+			Player.instance.inventory.ResetCoins();
+			Player.instance.inventory.ResetPrisoners();
+			Player.instance.inventory.ApplyCoins(0);
+			Player.instance.inventory.ApplyPrisoners(0);
 			HUD.instance.UpdateCurrentLevel(currentLevelName);
 			SetGamestate(Gamestate.RUNNING);
 			Tick(delta);
@@ -274,6 +277,7 @@ public class World : Node
 				goal=SceneIdle;
 				break;
 			case Gamestate.SCENE_CHANGED:
+
 				goal=SceneChanged;
 				break;
 			case Gamestate.SCENE_CHANGE:
@@ -328,12 +332,12 @@ public class World : Node
 
 	public void RestartLevel(bool keepLevel=false)
 	{
-		Player.instance.SaveCoins();
-		Player.instance.ApplyCoins(0);
+		Player.instance.inventory.ResetCoins();
+		Player.instance.inventory.ApplyCoins(0);
 		Player.instance.ClearBuffs();
 
-		Player.instance.prisoners=0;
-		HUD.instance.UpdatePrisoners();
+		Player.instance.inventory.ResetPrisoners();
+		HUD.instance.UpdatePrisoners(0);
 		
 		current_distance=0f;
 		
@@ -366,11 +370,8 @@ public class World : Node
 		overall_distance+=current_distance;
 		current_distance=0f;
 
-		overall_prisoners+=Player.instance.prisoners;
-		Player.instance.prisoners=0;
-		HUD.instance.UpdatePrisoners();
-
-		overall_coins+=Player.instance.SaveCoins();
+		overall_prisoners+=Player.instance.inventory.ResetPrisoners();
+		overall_coins+=Player.instance.inventory.ResetCoins();
 
 		RemoveALevel(currentLevel);
 		currentLevel=nextLevel;

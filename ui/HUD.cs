@@ -64,15 +64,15 @@ public class HUD : Control
         levelsLeft.Text=World.instance.levels.Count.ToString("D3");
     }
 
-    public void UpdatePrisoners()
+    public void UpdatePrisoners(int amount)
     {
-        prisoners.Text=Player.instance?.prisoners+" of "+World.level?.cages.ToString();
+        prisoners.Text=amount.ToString()+" of "+World.level?.cages.ToString();
         savedPrisoners.Text=World.instance.overall_prisoners.ToString("D3");
     }
 
     private void PopulatePrisoners()
     {
-        UpdatePrisoners();
+        UpdatePrisoners(0);
     }
 
     private void PopulateLives()

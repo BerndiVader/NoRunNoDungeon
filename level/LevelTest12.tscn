@@ -82,6 +82,7 @@ USE_CHILD_RECT = true
 [node name="Cage" parent="CageHolder" index="0"]
 HEALTH = 20.0
 ONE_WAY_COLL = true
+USE_KEY = true
 
 [node name="SwordItemHolder" parent="." instance=ExtResource( 8 )]
 position = Vector2( 880, 232 )

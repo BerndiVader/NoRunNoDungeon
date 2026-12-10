@@ -29,6 +29,6 @@ public class PhysicsCoin : PhysicsObject
 
     public void Apply(Player player)
     {
-        player.ApplyCoins(VALUE);
+        player.inventory.ApplyCoins(VALUE);
     }
 }

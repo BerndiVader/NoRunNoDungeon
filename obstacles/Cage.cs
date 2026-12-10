@@ -3,7 +3,7 @@ using System;
 
 public class Cage : KinematicMonster
 {
-    private static PackedScene prisonerPack=ResourceLoader.Load<PackedScene>("res://enemies/Prisoner.tscn");
+    private static readonly PackedScene PRISON_PACK=ResourceLoader.Load<PackedScene>("res://enemies/Prisoner.tscn");
 
     private const float SHAKE_MIN=0.2f;
     private const float SHAKE_MAX=5f;
@@ -11,9 +11,12 @@ public class Cage : KinematicMonster
 
     [Export]private bool USE_PHYSICS=true;
     [Export]private bool ONE_WAY_COLL=false;
+    [Export]private bool USE_KEY=false;
+    [Export]private long KEY_ID=0L;
 
     private AnimatedSprite princess;
     private Sprite help;
+    private Lock _lock;
 
     private float princessTimer=0f;
     private uint COLLISION_MASK;
@@ -43,6 +46,18 @@ public class Cage : KinematicMonster
             collision.OneWayCollisionMargin=5f;
         }
 
+        if(USE_KEY)
+        {
+            COLLISION_MASK=COLLISION_MASK_DAMAGE;
+            CollisionMask=COLLISION_MASK_DAMAGE;
+            _lock=Lock.Create();
+            AddChild(_lock);
+        }
+        else
+        {
+            _lock=null;
+        }
+
         OnIdle();
     }
 
@@ -65,6 +80,12 @@ public class Cage : KinematicMonster
                 princess.FlipH^=true;
             }
         }
+
+        if(USE_KEY&&Player.instance.input.JustAccept&&_lock.TryUnlock())
+        {
+            OnDamage();
+        }
+
         Navigation(delta);
     }
 
@@ -124,6 +145,10 @@ public class Cage : KinematicMonster
 
             if(DESTORYABLE||overrideDestroyable)
             {
+                if(USE_KEY)
+                {
+                    health=0f;
+                }
                 health-=amount;
                 if(amount!=0f&&health>0f)
                 {
@@ -146,7 +171,7 @@ public class Cage : KinematicMonster
             lastState=state;
             state=STATE.die;
 
-            Prisoner prisoner=prisonerPack.Instance<Prisoner>();
+            Prisoner prisoner=PRISON_PACK.Instance<Prisoner>();
             prisoner.Position=World.level.ToLocal(princess.GlobalPosition);
             World.level.AddChild(prisoner);
 

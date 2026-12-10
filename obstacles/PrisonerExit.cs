@@ -48,7 +48,7 @@ public class PrisonerExit : KinematicBody2D,ISwitchable
             Dust dust=ResourceUtils.dust.Instance<Dust>();
             dust.Scale=new Vector2(0.75f,0.75f);
             dust.type=Dust.TYPE.DISAPPEAR;
-            dust.Position=prisoner.Position;
+            dust.Position=Position;
             World.level.AddChild(dust);
 
             prisoner.CallDeferred("OnScreenExited");
