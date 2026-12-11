@@ -246,6 +246,7 @@ public class World : Node
 			Player.instance.inventory.ResetPrisoners();
 			Player.instance.inventory.ApplyCoins(0);
 			Player.instance.inventory.ApplyPrisoners(0);
+			Player.instance.inventory.CleanUp();
 			HUD.instance.UpdateCurrentLevel(currentLevelName);
 			SetGamestate(Gamestate.RUNNING);
 			Tick(delta);
@@ -277,7 +278,6 @@ public class World : Node
 				goal=SceneIdle;
 				break;
 			case Gamestate.SCENE_CHANGED:
-
 				goal=SceneChanged;
 				break;
 			case Gamestate.SCENE_CHANGE:
@@ -332,13 +332,8 @@ public class World : Node
 
 	public void RestartLevel(bool keepLevel=false)
 	{
-		Player.instance.inventory.ResetCoins();
-		Player.instance.inventory.ApplyCoins(0);
 		Player.instance.ClearBuffs();
-
-		Player.instance.inventory.ResetPrisoners();
-		HUD.instance.UpdatePrisoners(0);
-		
+		Player.instance.inventory.CleanUp();
 		current_distance=0f;
 		
 		SetGamestate(Gamestate.RESTART);
@@ -372,6 +367,7 @@ public class World : Node
 
 		overall_prisoners+=Player.instance.inventory.ResetPrisoners();
 		overall_coins+=Player.instance.inventory.ResetCoins();
+		Player.instance.inventory.CleanUp();
 
 		RemoveALevel(currentLevel);
 		currentLevel=nextLevel;

@@ -35,6 +35,7 @@
     <Compile Include="bonus\BuffThrowable.cs" />
     <Compile Include="bonus\FreezeBuffThrowable.cs" />
     <Compile Include="bonus\JumpBuffThrowable.cs" />
+    <Compile Include="bonus\Key.cs" />
     <Compile Include="bonus\OneUp.cs" />
     <Compile Include="bonus\SpeedBuffThrowable.cs" />
     <Compile Include="bonus\WeaponItem.cs" />

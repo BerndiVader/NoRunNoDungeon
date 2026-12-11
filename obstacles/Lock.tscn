@@ -26,5 +26,4 @@ script = ExtResource( 2 )
 shape = SubResource( 10 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
-position = Vector2( 0, -32 )
 frames = SubResource( 9 )

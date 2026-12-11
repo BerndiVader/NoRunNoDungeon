@@ -9,17 +9,18 @@ public class Lock : Area2D,ILockable
 
     private bool active;
     private bool locked;
-    private int KEY_ID;
+    private long KEY_ID;
     public bool LOCKABLE;
     public bool START_LOCKED;
+    private AnimatedSprite sprite,parent;
 
-    private AnimatedSprite sprite;
-
-    public static Lock Create(bool lockable=true,bool start_locked=true)
+    public static Lock Create(AnimatedSprite parent,long KEY_ID,bool lockable=true,bool start_locked=true)
     {
         Lock obj=SCENE.Instance<Lock>();
         obj.LOCKABLE=lockable;
         obj.START_LOCKED=start_locked;
+        obj.KEY_ID=KEY_ID;
+        obj.parent=parent;
         return obj;
     }
 
@@ -34,6 +35,7 @@ public class Lock : Area2D,ILockable
         sprite=GetNode<AnimatedSprite>(nameof(AnimatedSprite));
         sprite.Visible=false;
         sprite.Stop();
+        SpritePosition();
     }
 
     public override void _PhysicsProcess(float delta)
@@ -45,7 +47,7 @@ public class Lock : Area2D,ILockable
 
         if(Player.instance.input.JustAccept&&TryUnlock())
         {
-            GetParent()?.EmitSignal("damage",this,0,false);
+            GetParent()?.EmitSignal("unlock");
             SetPhysicsProcess(false);
             QueueFree();
         }
@@ -64,9 +66,32 @@ public class Lock : Area2D,ILockable
         {
             return false;
         }
-        
-        locked=false;
-        return true;
+
+        if(Player.instance.inventory.ConsumeKey(KEY_ID))
+        {
+            locked=false;
+            return true;
+        }
+        return false;
+    }
+
+    private void SpritePosition()
+    {
+        Texture parentTexture=parent.Frames.GetFrame(parent.Animation,parent.Frame);
+        Texture texture=sprite.Frames.GetFrame(sprite.Animation,sprite.Frame);
+        if(parentTexture==null||texture==null)
+        {
+            return;
+        }
+
+        float parentTop=parent.Position.y;
+        if(parent.Centered)
+        {
+            parentTop-=parentTexture.GetHeight()*0.5f;
+        }
+
+        Vector2 parentTopGlobal=parent.ToGlobal(new Vector2(0f,parentTop));
+        sprite.Position=ToLocal(parentTopGlobal)+new Vector2(0f,-texture.GetHeight()*0.5f);
     }
 
     public void OnBodyEntered(Node node)

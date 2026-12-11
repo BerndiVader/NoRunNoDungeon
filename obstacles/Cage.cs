@@ -48,9 +48,12 @@ public class Cage : KinematicMonster
 
         if(USE_KEY)
         {
+            AddUserSignal("unlock");
+            Connect("unlock",this,nameof(OnUnlock));
+
             COLLISION_MASK=COLLISION_MASK_DAMAGE;
             CollisionMask=COLLISION_MASK_DAMAGE;
-            _lock=Lock.Create();
+            _lock=Lock.Create(animationController,KEY_ID);
             AddChild(_lock);
         }
         else
@@ -172,6 +175,16 @@ public class Cage : KinematicMonster
 
             goal=Die;
         }
+    }
+
+    private void OnUnlock()
+    {
+        if(_lock!=null)
+        {
+            _lock=null;
+            OnDamage(this,0,false);
+        }
+
     }
 
     private void UpdateShake()

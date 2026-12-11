@@ -24,6 +24,9 @@ public class Gate : KinematicBody2D,ISwitchable
     [Export] private float FRICTION=1f;
     [Export] private Vector2 GRAVITY=new Vector2(0f,900f);
 
+    [Export] private bool USE_KEY=false;
+    [Export] private long KEY_ID=0L;
+
     [Export] private string companionID="";
     [Export] private TYPE type=TYPE.ENTRY;
     [Export] private STYLE style=STYLE.WOOD;
@@ -46,6 +49,8 @@ public class Gate : KinematicBody2D,ISwitchable
     private Gamestate gamestate;
     private AnimatedSprite sprite;
     private Position2D position2D;
+
+    private Lock _lock;
 
     public override void _Ready()
     {
@@ -84,6 +89,18 @@ public class Gate : KinematicBody2D,ISwitchable
             Settings.Populate(LEVEL_SETTINGS);
             settings=new Settings(World.level,LEVEL_SETTINGS);
         }
+
+        if(USE_KEY&&KEY_ID!=0L)
+        {
+            AddUserSignal("unlock");
+            Connect("unlock",this,nameof(OnUnlock));
+            _lock=Lock.Create(sprite,KEY_ID);
+            AddChild(_lock);
+        }
+        else
+        {
+            _lock=null;
+        }
     }
 
     public override void _PhysicsProcess(float delta)
@@ -92,7 +109,7 @@ public class Gate : KinematicBody2D,ISwitchable
         {
             MovePhysical(delta);
         }
-        if(!active)
+        if(!active||USE_KEY)
         {
             return;
         }
@@ -282,5 +299,11 @@ public class Gate : KinematicBody2D,ISwitchable
             }
             Renderer.instance.PlaySfx(CLOSE_FX,GlobalPosition);
         }
+    }
+
+    private void OnUnlock()
+    {
+        _lock=null;
+        USE_KEY=false;
     }
 }

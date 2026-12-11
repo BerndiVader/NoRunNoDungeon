@@ -30,7 +30,7 @@ public class LevelControlTimer : Node,ISwitchable
     {
         SetProcess(false);
         SetProcessInput(false);
-        if(switchID=="")
+        if(TIME>0)
         {
             timer=GetTree().CreateTimer(TIME,false);
             timer.Connect("timeout",this,nameof(Timeout));
@@ -44,16 +44,16 @@ public class LevelControlTimer : Node,ISwitchable
 
     public override void _PhysicsProcess(float delta)
     {
+        if(World.level.settings.restoreCalled||settings.restoreCalled)
+        {
+            SetPhysicsProcess(false);
+            CallDeferred("queue_free");
+            return;
+        }
+
         current=(int)timer.TimeLeft;
         if(current<last)
         {
-            if(World.level.settings.restoreCalled||settings.restoreCalled)
-            {
-                SetPhysicsProcess(false);
-                CallDeferred("queue_free");
-                return;
-            }
-
             last=current;
             if(current<5)
             {
@@ -66,14 +66,16 @@ public class LevelControlTimer : Node,ISwitchable
 
     private void Timeout()
     {
+        if(World.level.settings.restoreCalled||settings.restoreCalled)
+        {
+            SetPhysicsProcess(false);
+            CallDeferred("queue_free");
+            return;
+        }
+
         SettingsEffect count=COUNT_EFFECT.Instance<SettingsEffect>();
         count.chr="0"[0];
         World.instance.renderer.AddChild(count);
-
-        if(settings.CallID!="")
-        {
-            GetTree().CallGroup(GROUPS.SWITCHABLES.ToString(),nameof(ISwitchable.SwitchCall),settings.CallID);
-        }
 
         if(settings.restoreToDefault)
         {
@@ -91,14 +93,16 @@ public class LevelControlTimer : Node,ISwitchable
     {
         if(id==switchID)
         {
+            if(World.level.settings.restoreCalled||settings.restoreCalled)
+            {
+                SetPhysicsProcess(false);
+                CallDeferred("queue_free");
+                return;
+            }
+
             SettingsEffect count=COUNT_EFFECT.Instance<SettingsEffect>();
             count.chr=">"[0];
             World.instance.renderer.AddChild(count);
-
-            if(settings.CallID!="")
-            {
-                GetTree().CallGroup(GROUPS.SWITCHABLES.ToString(),nameof(ISwitchable.SwitchCall),settings.CallID);
-            }
 
             if(settings.restoreToDefault)
             {
