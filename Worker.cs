@@ -54,13 +54,18 @@ public class Worker : Thread
 			}
 			if(placeholder.IsInsideTree())
 			{
-				InstancePlaceholder iPlaceholder=placeholder.GetChild<InstancePlaceholder>(0);
-				string instancePath=iPlaceholder.GetInstancePath();
-				if(!ResourceLoader.HasCached(instancePath))
+				foreach(Node child in placeholder.GetChildren())
 				{
-					ResourceLoader.Load(instancePath);
+					if(child is InstancePlaceholder iPlaceholder)
+					{
+						string instancePath=iPlaceholder.GetInstancePath();
+						if(!ResourceLoader.HasCached(instancePath))
+						{
+							ResourceLoader.Load(instancePath);
+						}
+						placeholder.EmitSignal("Create",iPlaceholder,true);
+					}
 				}
-				placeholder.EmitSignal("Create",iPlaceholder,true);
 			}
 			else
 			{

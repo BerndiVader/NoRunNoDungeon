@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using Godot;
 
 public class Level : TileMap
@@ -15,9 +17,9 @@ public class Level : TileMap
     public Vector2 startingPoint;
     public Settings settings;
     public Settings DEFAULT_SETTING;
-    public Stack<Settings>modifiers=new Stack<Settings>();
 
     public int cages;
+    public int enemies;
 
     public override void _Ready()
     {
@@ -60,21 +62,42 @@ public class Level : TileMap
         DEFAULT_SETTING=new Settings(this,settingsList);
         settings.Set();
 
-        CountCages();
+        CountObjects();
     }
 
-    public void CountCages()
+    private async void CountObjects()
     {
-        foreach(Node node in GetChildren())
+        await Task.Run(delegate()
         {
-            if(node is Placeholder placeholder)
+            Interlocked.Exchange(ref cages,0);
+            Interlocked.Exchange(ref enemies,0);
+            int cages_count=0,enemies_count=0;
+            foreach(Node node in GetChildren())
             {
-                if(placeholder.Name.StartsWith("Cage"))
+                if(node is Placeholder placeholder)
                 {
-                    cages++;
+                    if(placeholder.Name.StartsWith("Cage"))
+                    {
+                        cages_count++;
+                    }
+                    else
+                    {
+                        foreach(Node child in placeholder.GetChildren())
+                        {
+                            if(child is InstancePlaceholder i)
+                            {
+                                if(i.GetInstancePath().Contains("/enemies/"))
+                                {
+                                    enemies_count++;
+                                }
+                            }
+                        }
+                    }
                 }
             }
-        }
+            Interlocked.Exchange(ref cages,cages_count);
+            Interlocked.Exchange(ref enemies,enemies_count);
+        });
     }
 
     public override void _ExitTree()
