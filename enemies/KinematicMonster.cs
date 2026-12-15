@@ -500,6 +500,33 @@ public abstract class KinematicMonster : KinematicBody2D
         return d;
     }
 
+    protected virtual bool FacingToPosition(Vector2 globalposition)
+    {
+        float x=Mathf.Sign(globalposition.x-GlobalPosition.x);
+        return x!=0f&&Mathf.Sign(facing.x)==x;
+    }
+
+    protected virtual void FacePlayer()
+    {
+        FaceHorizontalDirection(Mathf.Sign(Player.instance.GlobalPosition.x-GlobalPosition.x));
+    }
+
+    protected virtual void FaceHorizontalDirection(float dirX)
+    {
+        if(dirX!=0f&&Mathf.Sign(facing.x)!=dirX)
+        {
+            FlipH();
+        }
+    }
+
+    protected virtual void RestoreDamageCollision()
+    {
+        if(state==STATE.damage&&staticBody!=null)
+        {
+            staticBody.GetNode<CollisionShape2D>(nameof(CollisionShape2D)).SetDeferred("disabled",false);
+        }
+    }
+
     protected virtual void SetSpawnFacing()
     {
         switch(spawn_facing)
