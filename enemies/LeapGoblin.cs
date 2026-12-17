@@ -8,8 +8,10 @@ public class LeapGoblin : MoveableMonster
     protected float currentDistanceSqrd;
     protected float currentMaxSpeed;
 
-    protected RayCast2D playerCast2D;
-    protected MonsterWeapon weapon;
+    private RayCast2D playerCast2D;
+    private MonsterWeapon weapon;
+    private CPUParticles2D aura;
+    
 
     public override void _Ready()
     {
@@ -22,7 +24,10 @@ public class LeapGoblin : MoveableMonster
         animationPlayer.Connect("animation_finished",this,nameof(OnAnimationPlayerEnded));
 
         playerCast2D=GetNode<RayCast2D>("PlayerCast");
-        playerCast2D.Enabled=true;
+        playerCast2D.Enabled=false;
+
+        aura=GetNode<CPUParticles2D>("Aura");
+        aura.Emitting=false;
 
         weapon=GetNode<MonsterWeapon>("KnifeMonster");
         weapon._Init();

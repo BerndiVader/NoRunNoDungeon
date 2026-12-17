@@ -214,6 +214,7 @@ shape = SubResource( 6 )
 
 [node name="Aura" parent="." instance=ExtResource( 3 )]
 position = Vector2( 0, 6 )
+emitting = false
 amount = 10
 emission_rect_extents = Vector2( 5, 0 )
 
