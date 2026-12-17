@@ -457,6 +457,15 @@ public class Player : KinematicBody2D
             {
                 KinematicCollision2D collision=GetSlideCollision(i);
 
+                if(dashTime>0f&&collision.Collider.HasUserSignal("push"))
+                {
+                    if(Mathf.Abs(collision.Normal.x)>Mathf.Abs(collision.Normal.y))
+                    {
+                        collision.Collider.EmitSignal("push",dashDirection*DASH_MAX_SPEED*0.5f);
+                        dashTime=0f;
+                    }
+                }
+
                 slopeAngle=collision.Normal.AngleTo(Vector2.Up);
                 float sa=Mathf.Abs(slopeAngle);
                 onSlope|=(sa>0.785297f&&sa<1.35f);

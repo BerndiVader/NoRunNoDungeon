@@ -3,6 +3,7 @@ using System;
 
 public class PhysicsBlockExt : PhysicsObject,IRideable
 {
+    [Export] protected float BOUNCE_SPEED=20f;
     [Export] protected float STOP_FORCE=1300f;
     [Export] protected bool CARRIEABLE=true;
 
@@ -24,8 +25,14 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
     public override void _Ready()
     {
         base._Ready();
+        
         collision=GetNode<CollisionShape2D>(nameof(CollisionShape2D));
         staticBody=GetNode<StaticBody2D>(nameof(StaticBody2D));
+
+        staticBody.AddUserSignal("push");
+        staticBody.Connect("push",this,nameof(Push));
+        AddUserSignal("push");
+        Connect("push",this,nameof(Push));
 
         mask=CollisionMask;
         layer=CollisionLayer;
@@ -74,6 +81,20 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
         for(int i=0;i<slides;i++)
         {
             var collision=GetSlideCollision(i);
+
+            if(collision.Collider.HasUserSignal(STATE.damage.ToString()))
+            {
+                if(collision.Normal.y<-0.5f)
+                {
+                    velocity.y=-BOUNCE_SPEED;
+                }
+                else if(Mathf.Abs(collision.Normal.x)>0.5f&&Mathf.Sign(collision.Normal.x)!=Mathf.Sign(velocity.x))
+                {
+                    velocity.x=collision.Normal.x*Mathf.Max(Mathf.Abs(velocity.x),BOUNCE_SPEED);
+                }
+                continue;
+            }
+
             if(collision.Normal.y>=-0.9f) continue;
 
             if(collision.Collider is IRideable rideable&&rideable.RidingPlatform!=null)
@@ -82,6 +103,7 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
                 ridingFrames=0;
                 contact=true;
             }
+
         }
 
         if(!contact&&riding!=null&&++ridingFrames>3)
@@ -134,6 +156,11 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
         {
             return false;
         }
+    }
+
+    protected void Push(float speed)
+    {
+        velocity.x+=speed;
     }
 
     public override void OnScreenExited()

@@ -14,6 +14,9 @@ public abstract class PhysicsObject : KinematicBody2D
     {
         notifier2D.Connect("screen_exited",this,nameof(OnScreenExited));
         AddChild(notifier2D);
+
+        Collision__safeMargin=0f;
+        Player.instance.AddCollisionExceptionWith(this);
     }
 
     public override void _PhysicsProcess(float delta)
@@ -40,4 +43,10 @@ public abstract class PhysicsObject : KinematicBody2D
     {
         World.OnObjectExitedScreen(this);
     }
+
+    public override void _ExitTree()
+    {
+        Player.instance?.RemoveCollisionExceptionWith(this);
+    }
+
 }
