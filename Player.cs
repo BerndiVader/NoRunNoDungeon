@@ -143,7 +143,7 @@ public class Player : KinematicBody2D
     public float SpeedModifier=1f;
     public float JumpModifier=1f;
 
-    private float dashTime=0f;
+    public float dashTime=0f;
     private float dashCooldown=0f;
     private int dashDirection=0;
     private float dashLeftTap=-1f;

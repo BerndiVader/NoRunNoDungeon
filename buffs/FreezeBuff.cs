@@ -78,6 +78,8 @@ public class FreezeBuff : Buff
     {
         HUD.instance.AddChild(this);
         Player.buffs.Add(weakRef);
+        Player.instance.dashTime=0f;
+        
         if(speed)
         {
             float cur=Player.instance.SpeedModifier;
