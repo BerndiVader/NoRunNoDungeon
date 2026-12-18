@@ -4,6 +4,8 @@ public class Gate : KinematicBody2D,ISwitchable
 {
     private static readonly AudioStream TELEPORT_FX=ResourceLoader.Load<AudioStream>("res://sounds/ingame/12_Player_Movement_SFX/88_Teleport_02.wav");
     private static readonly AudioStreamMP3 CLOSE_FX=ResourceLoader.Load<AudioStreamMP3>("res://sounds/ingame/06_door_close_1.mp3");
+    private static readonly AudioStream LOCKED_FX=ResourceLoader.Load<AudioStream>("res://sounds/ingame/02_chest_close_2.wav");
+    private static readonly AudioStream UNLOCK_FX=ResourceLoader.Load<AudioStream>("res://sounds/ingame/01_chest_open_4.wav");
 
     private const string ID="companion";
 
@@ -96,6 +98,7 @@ public class Gate : KinematicBody2D,ISwitchable
             Connect("unlock",this,nameof(OnUnlock));
             _lock=Lock.Create(sprite,KEY_ID);
             AddChild(_lock);
+            sprite.Frame=4;
         }
         else
         {
@@ -109,13 +112,19 @@ public class Gate : KinematicBody2D,ISwitchable
         {
             MovePhysical(delta);
         }
-        if(!active||USE_KEY)
+        if(!active)
         {
             return;
         }
 
         if(Player.instance.input.JustInteract||auto_gate)
         {
+            if(USE_KEY)
+            {
+                Renderer.instance.PlaySfx(LOCKED_FX,GlobalPosition);
+                return;
+            }
+
             active=false;
             SetPhysicsProcess(PHYSICAL||active);
             if(oneTime&&used)
@@ -305,5 +314,10 @@ public class Gate : KinematicBody2D,ISwitchable
     {
         _lock=null;
         USE_KEY=false;
+
+        Renderer.instance.PlaySfx(UNLOCK_FX,GlobalPosition);
+
+        sprite.Frame=sprite.Frames.GetFrameCount(style.ToString());
+        sprite.Play(null,true);
     }
 }

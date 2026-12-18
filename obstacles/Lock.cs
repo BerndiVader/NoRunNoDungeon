@@ -4,6 +4,7 @@ using System;
 public class Lock : Area2D,ILockable
 {
     private static readonly PackedScene SCENE=ResourceLoader.Load<PackedScene>("res://obstacles/Lock.tscn");
+    private static readonly AudioStream LOCKED_FX=ResourceLoader.Load<AudioStream>("res://sounds/ingame/02_chest_close_2.wav");
 
     public bool IsLocked => locked;
 
@@ -35,7 +36,7 @@ public class Lock : Area2D,ILockable
         sprite=GetNode<AnimatedSprite>(nameof(AnimatedSprite));
         sprite.Visible=false;
         sprite.Stop();
-        SpritePosition();
+        AdjustSprite();
     }
 
     public override void _PhysicsProcess(float delta)
@@ -45,11 +46,18 @@ public class Lock : Area2D,ILockable
             return;
         }
 
-        if(Player.instance.input.JustAccept&&TryUnlock())
+        if(Player.instance.input.JustAccept)
         {
-            GetParent()?.EmitSignal("unlock");
-            SetPhysicsProcess(false);
-            QueueFree();
+            if(TryUnlock())
+            {
+                GetParent()?.EmitSignal("unlock");
+                SetPhysicsProcess(false);
+                QueueFree();
+            }
+            else
+            {
+                Renderer.instance.PlaySfx(LOCKED_FX,GlobalPosition);
+            }
         }
     }
 
@@ -75,7 +83,7 @@ public class Lock : Area2D,ILockable
         return false;
     }
 
-    private void SpritePosition()
+    private void AdjustSprite()
     {
         Texture parentTexture=parent.Frames.GetFrame(parent.Animation,parent.Frame);
         Texture texture=sprite.Frames.GetFrame(sprite.Animation,sprite.Frame);
