@@ -18,6 +18,8 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
     private bool carried=false;
     private uint mask,layer,maskStatic;
 
+    private float push=0f;
+
     public bool Carrieable=>CARRIEABLE;
     public Vector2 Size=>((RectangleShape2D)collision.Shape).Extents*2f;
     public Platform RidingPlatform=>riding;
@@ -55,7 +57,7 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
             DrawString(
                 HUD.instance.GetFont("font"),
                 new Vector2(-10f,-40f),
-                $"{riding!=null}"
+                $"{push}"
             );
         }
     }
@@ -73,6 +75,11 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
     protected virtual void Navigation(float delta)
     {
         velocity+=GRAVITY*delta;
+        if(push!=0f)
+        {
+            velocity.x=push;
+            push=Mathf.MoveToward(push,0f,STOP_FORCE*delta);
+        }
         velocity=MoveAndSlideWithSnap(velocity,SNAP,UP_DIRECTION,true,4,0f,true);
 
         int slides=GetSlideCount();
@@ -110,13 +117,17 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
         {
             riding=null;
         }
-        if(riding!=null)
+
+        if(push==0f)
         {
-            velocity.x=riding.Velocity.x;
-        }
-        else
-        {
-            StopX(delta);
+            if(riding!=null)
+            {
+                velocity.x=riding.Velocity.x;
+            }
+            else
+            {
+                StopX(delta);
+            }
         }
 
     }
@@ -124,7 +135,6 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
     protected virtual void StopX(float delta)
     {
         velocity.x=Mathf.Max(Mathf.Abs(velocity.x)-STOP_FORCE*delta,0f)*Mathf.Sign(velocity.x);
-
     }
 
     public void Place(Vector2 position)
@@ -160,7 +170,7 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
 
     protected void Push(float speed)
     {
-        velocity.x+=speed;
+        push+=speed;
     }
 
     public override void OnScreenExited()
