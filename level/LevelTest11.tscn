@@ -97,9 +97,8 @@ SWITCH_ID = "3539508e-a0da-4a23-8e39-e96617a7c589"
 position = Vector2( 1010, 207 )
 
 [node name="MovingPlatform0" parent="PlatformMoving3x3" index="0"]
-platformState = 3
-BUMP_STRENGTH = 0.5
-BUMP_STRENGTH_SOFT = 0.5
+BUMP_STRENGTH = 0.0
+BUMP_STRENGTH_SOFT = 0.0
 Direction = Vector2( 1, 0 )
 
 [node name="LeverPhysHolder2" parent="." instance=ExtResource( 3 )]

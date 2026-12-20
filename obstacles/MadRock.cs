@@ -86,6 +86,7 @@ public class MadRock : KinematicBody2D
     {
         if(state!=State.OnIdle)
         {
+            CollisionMask=4102;          
             state=State.OnIdle;
             goal=Idle;
         }
@@ -95,6 +96,7 @@ public class MadRock : KinematicBody2D
     {
         if(state!=State.OnFalling)
         {
+            CollisionMask=4102;
             state=State.OnFalling;
             velocity=Vector2.Zero;
             goal=Falling;
@@ -105,6 +107,7 @@ public class MadRock : KinematicBody2D
     {
         if(state!=State.OnLift)
         {
+            CollisionMask=6;
             state=State.OnLift;
             goal=Lift;
         }
@@ -114,6 +117,7 @@ public class MadRock : KinematicBody2D
     {
         if(state!=State.OnWaiting)
         {
+            CollisionMask=4102;
             nextState=next;
             state=State.OnWaiting;
             time=(int)OS.GetTicksMsec()/1000;

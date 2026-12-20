@@ -51,6 +51,9 @@ public class Cage : KinematicMonster
             AddUserSignal("unlock");
             Connect("unlock",this,nameof(OnUnlock));
 
+            staticBody.Disconnect(STATE.damage.ToString(),this,nameof(OnDamage));
+            Disconnect(STATE.damage.ToString(),this,nameof(OnDamage));
+
             COLLISION_MASK=COLLISION_MASK_DAMAGE;
             CollisionMask=COLLISION_MASK_DAMAGE;
             _lock=Lock.Create(animationController,KEY_ID);
