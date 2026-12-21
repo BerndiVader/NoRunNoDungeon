@@ -56,7 +56,8 @@ public class LeapGoblin : MoveableMonster
 
     protected override void Stroll(float delta)
     {
-        if(onFloor&&DistanceSquaredToPlayer()<=currentDistanceSqrd&&!FacingToPosition(Player.instance.GlobalPosition))
+        bool follow=Player.instance.currentState!=Player.PLAYER_STATE.run;
+        if(follow&&onFloor&&DistanceSquaredToPlayer()<=currentDistanceSqrd&&!FacingToPosition(Player.instance.GlobalPosition))
         {
             FacePlayer();
             velocity.y=-JUMP_SPEED*0.5f;
