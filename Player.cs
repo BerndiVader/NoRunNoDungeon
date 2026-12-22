@@ -407,12 +407,12 @@ public class Player : KinematicBody2D
                 {
                     if(hit["collider"] is PhysicsBlockExt crate)
                     {
-                        if(crate.Carry())
+                        if(crate.Carry() is PhysicsBlockExt block)
                         {
-                            load=crate;
-                            crate.Position=new Vector2(0f,-10f);
+                            load=block;
+                            load.Position=new Vector2(0f,-10f);
                             ActivateWeapon(false);
-                            AddChild(crate);
+                            CallDeferred("add_child",load);
                         }
                     }
                 }
@@ -930,6 +930,7 @@ public class Player : KinematicBody2D
 
     public override void _ExitTree()
     {
+        load?.QueueFree();
         if(instance==this)
         {
             instance=null;

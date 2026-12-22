@@ -3,6 +3,8 @@ using System;
 
 public class PhysicsBlockExt : PhysicsObject,IRideable
 {
+    private static readonly PackedScene block=ResourceLoader.Load<PackedScene>("res://obstacles/PhysicsBlock.tscn");
+
     [Export] protected float BOUNCE_SPEED=20f;
     [Export] protected float STOP_FORCE=1300f;
     [Export] protected bool CARRIEABLE=true;
@@ -14,7 +16,7 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
     protected int ridingFrames;    
 
     private CollisionShape2D collision;
-    private StaticBody2D staticBody;
+    public StaticBody2D staticBody;
     private bool carried=false;
     private uint mask,layer,maskStatic;
 
@@ -39,6 +41,12 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
         mask=CollisionMask;
         layer=CollisionLayer;
         maskStatic=staticBody.CollisionMask;
+
+        if(carried)
+        {
+            CollisionLayer=CollisionMask=staticBody.CollisionMask=0u;
+            SetPhysicsProcess(false);
+        }
 
         Vector2 size=((RectangleShape2D)collision.Shape).Extents*2f;
         Vector2 start=collision.Position-(size*0.5f);
@@ -147,24 +155,26 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
             CollisionMask=mask;
             staticBody.CollisionMask=maskStatic;
             Scale=Vector2.One;
-            World.level.AddChild(this);
             SetPhysicsProcess(true);
+            World.level.CallDeferred("add_child",this);
         }
     }
 
-    public bool Carry()
+    public PhysicsBlockExt Carry()
     {
         if(CARRIEABLE&&!carried)
         {
             SetPhysicsProcess(false);
             carried=true;
-            World.level.RemoveChild(this);
             CollisionLayer=CollisionMask=staticBody.CollisionMask=0u;
-            return true;
+            PhysicsBlockExt load=block.Instance<PhysicsBlockExt>();
+            load.carried=true;
+            CallDeferred("queue_free");
+            return load;
         }
         else
         {
-            return false;
+            return null;
         }
     }
 
