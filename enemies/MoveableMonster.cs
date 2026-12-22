@@ -49,12 +49,6 @@ public class MoveableMonster : KinematicMonster
             velocity=StopX(velocity,delta);
         }
 
-        if(allowJump&&!jumping&&onFloor&&!rayCast2D.IsColliding())
-        {
-            velocity.y=-JUMP_SPEED;
-            jumping=true;
-        }
-
         velocity+=force*delta;
         velocity=MoveAndSlideWithSnap(velocity,jumping?Vector2.Zero:snap,Vector2.Up,false,4,0.785398f,true);
         if(onFloor)
