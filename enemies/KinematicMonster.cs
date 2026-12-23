@@ -52,7 +52,7 @@ public abstract class KinematicMonster : KinematicBody2D
     protected VisibilityNotifier2D notifier2D;
 
     protected float health;
-    protected Vector2 startOffset = Vector2.Zero;
+    protected Vector2 startOffset=Vector2.Zero;
     protected int animationDirection=1;
     protected Vector2 FORCE;
     protected Vector2 velocity,direction,LastPosition,facing;
@@ -74,7 +74,6 @@ public abstract class KinematicMonster : KinematicBody2D
         if(ResourceUtils.DEBUG_EXT)
         {
             DrawSetTransform(Vector2.Zero,0,new Vector2(0.25f,0.25f));
-
             DrawString(
                 HUD.instance.GetFont("font"),
                 new Vector2(-10f,-40f),

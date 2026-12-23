@@ -3,11 +3,11 @@ using System;
 
 public class PlayerDie : Sprite
 {
-    private static readonly PackedScene SCENE=ResourceLoader.Load<PackedScene>("res://gfx/PlayerDie.tscn");
+    private static readonly PackedScene PACK=ResourceLoader.Load<PackedScene>("res://gfx/PlayerDie.tscn");
 
     public static PlayerDie Create()
     {
-        return SCENE.Instance<PlayerDie>();
+        return PACK.Instance<PlayerDie>();
     }
 
     private float offset;

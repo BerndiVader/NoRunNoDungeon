@@ -9,11 +9,12 @@ public class WeaponItem : Bonus
     [Export] private bool FORCE_SPAWN=false;
 
     protected readonly Shader glintShader=ResourceLoader.Load<Shader>("res://shaders/Glint.gdshader");
-    protected readonly ShaderMaterial material=new ShaderMaterial();
+    protected ShaderMaterial material;
     protected float shine=0f;
 
     public override void _Ready()
     {
+        material=new ShaderMaterial();
         if(!FORCE_SPAWN&&!SpawnCondition())
         {
             if(!SpawnCondition())

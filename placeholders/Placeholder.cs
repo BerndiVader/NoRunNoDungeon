@@ -1,5 +1,4 @@
 using Godot;
-using Godot.Collections;
 using System;
 
 public class Placeholder : Node2D

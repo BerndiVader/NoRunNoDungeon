@@ -12,7 +12,7 @@ public class Liquid : Node2D
         FLOAT_MAX_FALL_SPEED=50f,
         FLOAT_MOVE_MODIFIER=0.6f
     };
-    private readonly Player.Floatload SLIME_LOAd=new Player.Floatload
+    private readonly Player.Floatload SLIME_LOAD=new Player.Floatload
     {
         FLOAT_CARRY_FACTOR=0.4f,
         FLOAT_JUMP_SCALE=0.75f,
@@ -79,7 +79,7 @@ public class Liquid : Node2D
     {
         if(node is Player)
         {
-            Player.instance.SetFloating(true,LIQUID==LIQUID_TYPE.WATER?WATER_LOAD:SLIME_LOAd,GlobalPosition);
+            Player.instance.SetFloating(true,LIQUID==LIQUID_TYPE.WATER?WATER_LOAD:SLIME_LOAD,GlobalPosition);
         }
     }
     private void OnBodyExited(Node node)

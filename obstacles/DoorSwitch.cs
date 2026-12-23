@@ -6,7 +6,7 @@ public class DoorSwitch : Area2D,ISwitchable
 {
     private static readonly AudioStream SFX=ResourceLoader.Load<AudioStream>("res://sounds/ingame/01_chest_open_4.wav");
     private AudioStreamPlayer2D sfxPlayer;
-    private readonly VisibilityNotifier2D notifier2D=new VisibilityNotifier2D();
+    private VisibilityNotifier2D notifier2D;
 
     [Export] private string SWITCH_ID="";
     [Export] private string SELF_ID="";
@@ -42,8 +42,8 @@ public class DoorSwitch : Area2D,ISwitchable
             return;
         }
 
+        notifier2D=GetNode<VisibilityNotifier2D>(nameof(VisibilityNotifier2D));
         notifier2D.Connect("screen_exited",World.instance,nameof(World.OnObjectExitedScreen),new Godot.Collections.Array(this));
-        AddChild(notifier2D);
 
         sfxPlayer=GetNode<AudioStreamPlayer2D>(nameof(AudioStreamPlayer2D));
         sfxPlayer.Stream=SFX;

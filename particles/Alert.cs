@@ -5,10 +5,11 @@ public class Alert : CPUParticles2D
 {
     public int chr;
     public float scale=1f;
-    private readonly ImageTexture texture=new ImageTexture();
+    private ImageTexture texture;
 
     public override void _Ready()
     {
+        texture=new ImageTexture();
         texture.CreateFromImage(ResourceUtils.fontTexture.GetRect(ResourceUtils.font.GetCharTxUvRect(chr)),1);
         Texture=texture;
 

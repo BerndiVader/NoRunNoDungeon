@@ -107,7 +107,6 @@ public class PhysicsBlockExt : PhysicsObject,IRideable
                 {
                     velocity.x=collision.Normal.x*Mathf.Max(Mathf.Abs(velocity.x),BOUNCE_SPEED);
                 }
-                continue;
             }
 
             if(collision.Normal.y>=-0.9f) continue;

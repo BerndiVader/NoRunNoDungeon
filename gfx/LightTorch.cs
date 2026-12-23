@@ -1,12 +1,13 @@
 using Godot;
 using System;
+using System.Numerics;
 
 public class LightTorch : Light2D
 {
     [Export] private float MinLight=1f;
     [Export] private float MaxLight=1f;
     [Export] private int LightDelay=25;
-    [Export] private Vector2 ImgScale=new Vector2(1f,1f);
+    [Export] private Vector2 ImgScale=Vector2.One;
     private int lightCounter;
 
     public override void _Ready()

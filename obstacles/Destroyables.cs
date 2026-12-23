@@ -19,9 +19,8 @@ public class Destroyables : Area2D,ISwitchable
         SetPhysicsProcess(false);
         SetProcessInput(false);
 
-        VisibilityNotifier2D notifier2D=new VisibilityNotifier2D();
-        notifier2D.Connect("screen_exited",World.instance,nameof(World.OnObjectExitedScreen), new Godot.Collections.Array(this));
-        AddChild(notifier2D);
+        VisibilityNotifier2D notifier2D=GetNode<VisibilityNotifier2D>(nameof(VisibilityNotifier2D));
+        notifier2D.Connect("screen_exited",World.instance,nameof(World.OnObjectExitedScreen),new Godot.Collections.Array(this));
 
         collisionController=GetNode<CollisionShape2D>(nameof(CollisionShape2D));
 

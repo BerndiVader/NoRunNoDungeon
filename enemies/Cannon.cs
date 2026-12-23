@@ -18,7 +18,7 @@ public class Cannon : KinematicMonster
     [Export] private bool WARMUP=true;
     [Export] private Dictionary<string,object>CANNONBALL_SETTINGS=Cannonball.GetDefaults();
 
-    private readonly Timer timer=new Timer();
+    private Timer timer;
     private AudioStreamPlayer2D sfxPlayer;
     private bool fired;
 
@@ -34,9 +34,9 @@ public class Cannon : KinematicMonster
         sfxPlayer.Stream=SHOOT_FX;
         sfxPlayer.MaxDistance=ResourceUtils.MAX_SFX_DISTANCE;
 
+        timer=GetNode<Timer>(nameof(Timer));
         timer.WaitTime=FIRE_DELAY;
         timer.OneShot=true;
-        AddChild(timer);
         timer.Connect("timeout",this,nameof(TimerTimeout));
 
         SetSpawnFacing();

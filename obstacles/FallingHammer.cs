@@ -48,9 +48,8 @@ public class FallingHammer : Area2D,ISwitchable
 
         ACTIVATION_RANGE_SQRD=ACTIVATION_RANGE*ACTIVATION_RANGE;
 
-        VisibilityNotifier2D notifier2D=new VisibilityNotifier2D();
+        VisibilityNotifier2D notifier2D=GetNode<VisibilityNotifier2D>(nameof(VisibilityNotifier2D));
         notifier2D.Connect("screen_exited",World.instance,nameof(World.OnObjectExitedScreen),new Godot.Collections.Array(this));
-        AddChild(notifier2D);
 
         raycast=GetNode<RayCast2D>(nameof(RayCast2D));
         raycast.AddException(GetNode<StaticBody2D>(nameof(StaticBody2D)));

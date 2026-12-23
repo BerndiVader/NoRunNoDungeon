@@ -3,7 +3,7 @@ using System;
 
 public class Cage : KinematicMonster
 {
-    private static readonly PackedScene PRISON_PACK=ResourceLoader.Load<PackedScene>("res://enemies/Prisoner.tscn");
+    private static readonly PackedScene PRISONER_PACK=ResourceLoader.Load<PackedScene>("res://enemies/Prisoner.tscn");
 
     private const float SHAKE_MIN=0.2f;
     private const float SHAKE_MAX=5f;
@@ -172,7 +172,7 @@ public class Cage : KinematicMonster
             lastState=state;
             state=STATE.die;
 
-            Prisoner prisoner=PRISON_PACK.Instance<Prisoner>();
+            Prisoner prisoner=PRISONER_PACK.Instance<Prisoner>();
             prisoner.Position=World.level.ToLocal(princess.GlobalPosition);
             World.level.AddChild(prisoner);
 

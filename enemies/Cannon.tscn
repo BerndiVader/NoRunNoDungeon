@@ -204,3 +204,5 @@ shape = SubResource( 3 )
 max_distance = 500.0
 bus = "Sfx"
 area_mask = 0
+
+[node name="Timer" type="Timer" parent="."]

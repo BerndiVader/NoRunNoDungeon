@@ -6,7 +6,7 @@ public class Lever : Node2D
 {
     private static readonly AudioStream SFX=ResourceLoader.Load<AudioStream>("res://sounds/ingame/01_chest_open_4.wav");
     private AudioStreamPlayer2D sfxPlayer;
-    private readonly VisibilityNotifier2D notifier2D=new VisibilityNotifier2D();
+    private VisibilityNotifier2D notifier2D;
 
     [Export] private string SWITCH_ID="";
     [Export] private bool ONE_TIME=false;
@@ -33,6 +33,7 @@ public class Lever : Node2D
             return;
         }
 
+        notifier2D=new VisibilityNotifier2D();
         notifier2D.Connect("screen_exited",World.instance,nameof(World.OnObjectExitedScreen),new Godot.Collections.Array(this));
         AddChild(notifier2D);
 

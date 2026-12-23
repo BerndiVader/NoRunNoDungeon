@@ -27,9 +27,8 @@ public class FallingRocks : StaticBody2D,ISwitchable
 
     public override void _Ready()
     {
-        VisibilityNotifier2D notifier2D=new VisibilityNotifier2D();
+        VisibilityNotifier2D notifier2D=GetNode<VisibilityNotifier2D>(nameof(VisibilityNotifier2D));
         notifier2D.Connect("screen_exited",World.instance,nameof(World.OnObjectExitedScreen),new Godot.Collections.Array(this));
-        AddChild(notifier2D);
 
         area=GetNode<Area2D>("Area2D");
         area.Connect("body_entered",this,nameof(OnBodyEntered));

@@ -3,7 +3,7 @@ using Godot;
 public class DaggerBullet : Area2D
 {
 
-    private static PackedScene PACK=ResourceLoader.Load<PackedScene>("res://bullets/DaggerBullet.tscn");
+    private static readonly PackedScene PACK=ResourceLoader.Load<PackedScene>("res://bullets/DaggerBullet.tscn");
 
     [Export] private Vector2 HEIGHT_OFFSET=new Vector2(150f,50f);
     private readonly Vector2 END_OFFSET=new Vector2(0f,-50f);
