@@ -50,10 +50,13 @@ public class LeapGoblin : MoveableMonster
     {
         if(DistanceSquaredToPlayer()<=changeDistanceSqrd&&!CanSeePlayer())
         {
-            FacePlayer();
-            velocity.y=-JUMP_SPEED*0.5f;
-            jumping=true;
-            OnStroll();
+            if(CanSeePlayer(true))
+            {
+                FacePlayer();
+                velocity.y=-JUMP_SPEED*0.5f;
+                jumping=true;
+                OnStroll();
+            }
         }
         Navigation(delta);
     }
@@ -62,6 +65,7 @@ public class LeapGoblin : MoveableMonster
     {
         bool playerOnFloor=Player.instance.IsOnFloor();
         bool playerInSight=CanSeePlayer();
+        bool playerReachable=CanSeePlayer(true);
 
         if(onFloor&&!jumping&&!playerInSight&&CanLeapGap())
         {
@@ -71,7 +75,14 @@ public class LeapGoblin : MoveableMonster
         }
         else if(onFloor&&playerOnFloor&&rayCast2D.IsColliding()&&DistanceSquaredToPlayer()<=changeDistanceSqrd&&!FacingToPosition(Player.instance.GlobalPosition))
         {
-            FacePlayer();
+            if(playerReachable)
+            {
+                FacePlayer();
+            }
+            else
+            {
+                OnIdle();
+            }
         } 
         else if(onFloor&&!jumping&&!playerInSight&&CanReachObstacle())
         {
@@ -83,7 +94,16 @@ public class LeapGoblin : MoveableMonster
         {
             if(DistanceSquaredToPlayer()>changeDistanceSqrd)
             {
-                FlipH();
+                if(MathUtils.RandBool())
+                {
+                    FlipH();
+                }
+                else
+                {
+                    velocity.x=facing.x*OBSTACLE_JUMP_FORWARD_SPEED*0.5f;
+                    velocity.y=-OBSTACLE_JUMP_SPEED*0.5f;
+                    jumping=true;                    
+                }
             }
         }
 
@@ -102,7 +122,7 @@ public class LeapGoblin : MoveableMonster
                 OnDie();
                 return;
             }
-            OnAttack(Player.instance);
+            OnIdle();
         }
         Navigation(delta);
     }
@@ -182,11 +202,20 @@ public class LeapGoblin : MoveableMonster
         facing=Facing();
     }
 
-    private bool CanSeePlayer()
+    private bool CanSeePlayer(bool ignore=false)
     {
-        return playerCast2D.IsColliding()
-                &&playerCast2D.GetCollider() is Node collider
-                &&collider.GetInstanceId()==Player.instance.GetInstanceId();
+        if(!ignore)
+        {
+            return playerCast2D.IsColliding()&&playerCast2D.GetCollider() is Player;
+        }
+
+        Vector2 origin=playerCast2D.CastTo;
+        playerCast2D.CastTo=playerCast2D.ToLocal(Player.instance.GlobalPosition);
+        playerCast2D.ForceRaycastUpdate();
+        bool reachable=playerCast2D.GetCollider() is Player;
+        playerCast2D.CastTo=origin;
+        playerCast2D.ForceRaycastUpdate();
+        return reachable;
     }
 
     private bool CanReachObstacle()

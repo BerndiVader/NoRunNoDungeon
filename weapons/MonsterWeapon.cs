@@ -65,7 +65,6 @@ public class MonsterWeapon : Weapon
                 hit=true;
                 animationPlayer.PlayBackwards();
                 Renderer.instance.PlaySfx(sfxHit,GlobalPosition);
-                return;
             }
         }
 
