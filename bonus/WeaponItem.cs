@@ -14,7 +14,6 @@ public class WeaponItem : Bonus
 
     public override void _Ready()
     {
-        material=new ShaderMaterial();
         if(!FORCE_SPAWN&&!SpawnCondition())
         {
             if(!SpawnCondition())
@@ -32,7 +31,10 @@ public class WeaponItem : Bonus
         animation=GetNode<AnimatedSprite>(nameof(AnimatedSprite));
         animation.Frame=(int)WEAPON_TYPE;
 
-        material.Shader=glintShader;
+        material=new ShaderMaterial
+        {
+            Shader=glintShader
+        };
         material.SetShaderParam("gradient_texture",gradient);
         animation.Material=material;
 

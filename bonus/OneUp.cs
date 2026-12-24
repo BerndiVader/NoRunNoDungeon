@@ -12,7 +12,10 @@ public class OneUp : WeaponItem
         animation=GetNode<AnimatedSprite>(nameof(AnimatedSprite));
         animation.Frame=0;
 
-        material.Shader=glintShader;
+        material=new ShaderMaterial
+        {
+            Shader=glintShader
+        };
         material.SetShaderParam("gradient_texture",gradient);
         animation.Material=material;
 
