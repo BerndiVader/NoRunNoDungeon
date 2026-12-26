@@ -269,7 +269,7 @@ anims/HIT = SubResource( 4 )
 anims/PASSANGER = SubResource( 5 )
 anims/SETUP = SubResource( 6 )
 
-[node name="PlayerCast2D" type="RayCast2D" parent="."]
+[node name="playerCast" type="RayCast2D" parent="."]
 position = Vector2( 4, 4 )
 cast_to = Vector2( 15, 0 )
 collision_mask = 23

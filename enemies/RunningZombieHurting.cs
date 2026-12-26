@@ -9,7 +9,7 @@ public class RunningZombieHurting : RunningZombie
 
     public override void _Ready()
     {
-        playerCast=GetNode<RayCast2D>("PlayerCast2D");
+        playerCast=GetNode<RayCast2D>(nameof(playerCast));
         playerCast.Enabled=true;
         area=GetNode<Area2D>(nameof(Area2D));
         area.Monitoring=false;

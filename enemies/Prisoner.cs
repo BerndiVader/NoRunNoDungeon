@@ -14,9 +14,7 @@ public class Prisoner : KinematicMonster
     {
         base._Ready();
         staticBody.QueueFree();
-
-        CollisionMask=4342;
-
+        
 		SetSpawnFacing();
 		OnIdle();
     }

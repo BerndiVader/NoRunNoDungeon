@@ -85,7 +85,7 @@ public class Flamethrower : Area2D,ISwitchable
         collisionRect.Extents=SHAPE_SIZE[animation.Frame];
         if(damageMonster)
         {
-            CollisionMask|=1<<5;
+            CollisionMask|=(uint)PHYSICS_LAYER.ENEMIE;
         }
 
         switch(mode)

@@ -88,7 +88,9 @@ public class Fairy : KinematicMonster
     protected override void FlipH()
     {
         animationController.FlipH^=true;
-        raycast.CastTo*=-1;
+        raycast.Position=FlipX(raycast.Position);
+        raycast.CastTo=FlipX(raycast.CastTo);
+		facing=Facing();
     }
 
 }

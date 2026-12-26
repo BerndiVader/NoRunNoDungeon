@@ -181,7 +181,7 @@ extents = Vector2( 3.5, 5 )
 
 [node name="LeapGoblin" type="KinematicBody2D"]
 collision_layer = 0
-collision_mask = 22
+collision_mask = 4118
 script = ExtResource( 4 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]

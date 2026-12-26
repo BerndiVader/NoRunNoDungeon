@@ -57,7 +57,9 @@ public class FallingHammer : Area2D,ISwitchable
         Connect("body_entered",this,nameof(BodyEntered));
         oRotation=Rotation;
 
-        CollisionMask=HIT_MONSTERS?CollisionMask|=1<<5:CollisionMask&=~(uint)(1<<5);
+        CollisionMask=HIT_MONSTERS?CollisionMask|=
+            (uint)PHYSICS_LAYER.ENEMIE:
+            CollisionMask&=~(uint)PHYSICS_LAYER.ENEMIE;
 
         tween=new Tween();
         AddChild(tween);

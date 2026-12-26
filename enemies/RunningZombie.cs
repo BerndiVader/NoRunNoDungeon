@@ -195,7 +195,7 @@ public class RunningZombie : KinematicMonster
 
 	protected override void FlipH()
 	{
-		animationController.FlipH ^= true;
+		animationController.FlipH^=true;
 		rayCast2D.Position=FlipX(rayCast2D.Position);
 		collisionController.Position=FlipX(collisionController.Position);
 		facing=Facing();

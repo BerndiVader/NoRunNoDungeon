@@ -212,8 +212,8 @@ public class Platform : StaticBody2D,ISwitchable,IRideable
         Area2D bumpArea=new Area2D
         {
             Name="bump",
-            CollisionLayer=1,
-            CollisionMask=1,
+            CollisionLayer=(uint)PHYSICS_LAYER.PLAYER,
+            CollisionMask=(uint)PHYSICS_LAYER.PLAYER,
             Position=collision.Position
         };
         bumpArea.AddChild(new CollisionShape2D{Shape=rect});

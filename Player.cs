@@ -400,7 +400,7 @@ public class Player : KinematicBody2D
                     from,
                     to,
                     new Godot.Collections.Array(this),
-                    1u<<12
+                    (uint)PHYSICS_LAYER.COLLIDEABLE
                 );
 
                 if(hit.Count>0)
@@ -426,7 +426,15 @@ public class Player : KinematicBody2D
                 Physics2DShapeQueryParameters query=new Physics2DShapeQueryParameters
                 {
                     Transform=new Transform2D(0f,target),
-                    CollisionLayer=4406u,
+                    CollisionLayer=(uint)
+                    (
+                        PHYSICS_LAYER.COLLIDEABLE|
+                        PHYSICS_LAYER.DESTROYABLES|
+                        PHYSICS_LAYER.ENEMIE|
+                        PHYSICS_LAYER.OBSTACLE|
+                        PHYSICS_LAYER.PLATFORM|
+                        PHYSICS_LAYER.LEVEL
+                    ),
                     Exclude=new Godot.Collections.Array(this)
 
                 };

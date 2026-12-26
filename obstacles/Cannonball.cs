@@ -36,7 +36,15 @@ public class Cannonball : KinematicMonster
         collider=GetNode<Area2D>(nameof(Area2D));
         collider.Connect("body_entered",this,nameof(OnBodyEntered));
 
-        CollisionMask=4310u;
+        CollisionMask=(uint)
+        (
+            PHYSICS_LAYER.COLLIDEABLE|
+            PHYSICS_LAYER.WEAPON|
+            PHYSICS_LAYER.BULLET|
+            PHYSICS_LAYER.OBSTACLE|
+            PHYSICS_LAYER.PLATFORM|
+            PHYSICS_LAYER.LEVEL
+        );
 
         SetSpawnFacing();
         OnStroll();

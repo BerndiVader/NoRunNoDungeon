@@ -54,7 +54,7 @@ public class Spikes : Area2D,ISwitchable
 
         if(DamageMonster)
         {
-            CollisionMask|=1<<5;
+            CollisionMask|=(uint)PHYSICS_LAYER.ENEMIE;
         }
 
         if(Switchable)

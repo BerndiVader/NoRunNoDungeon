@@ -15,6 +15,7 @@ public class Key : WeaponItem
         
         animation=GetNode<AnimatedSprite>(nameof(AnimatedSprite));
         animation.Frame=0;
+        animation.Play();
 
         material=new ShaderMaterial
         {

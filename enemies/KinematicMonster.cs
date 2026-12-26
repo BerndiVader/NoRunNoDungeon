@@ -28,6 +28,15 @@ public abstract class KinematicMonster : KinematicBody2D
     [Export] protected bool DESTORYABLE=true;
     [Export] protected bool INTERACTABLE=false;
     [Export] protected bool COLLIDABLE=false;
+
+    [Export(PropertyHint.Layers2dPhysics)] protected int DEFAULT_COLLISION_MASK=(int)
+    (
+        PHYSICS_LAYER.LEVEL|
+        PHYSICS_LAYER.PLATFORM|
+        PHYSICS_LAYER.OBSTACLE|
+        PHYSICS_LAYER.COLLIDEABLE
+    );
+    
     [Export] protected bool REQUEST_FRAMING=false;
     [Export] protected float GRAVITY=500f;
     [Export] protected float FRICTION=0.01f;
@@ -90,7 +99,7 @@ public abstract class KinematicMonster : KinematicBody2D
         velocity=VELOCITY;
         LastPosition=GlobalPosition;
 
-        CollisionMask=4118u;
+        CollisionMask=(uint)DEFAULT_COLLISION_MASK;
 
         SetProcess(false);
         SetPhysicsProcess(true);

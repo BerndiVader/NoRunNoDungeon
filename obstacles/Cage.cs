@@ -20,7 +20,7 @@ public class Cage : KinematicMonster
 
     private float princessTimer=0f;
     private uint COLLISION_MASK;
-    private uint COLLISION_MASK_DAMAGE=(1u<<6)|(1u<<7);
+    private uint COLLISION_MASK_DAMAGE=(uint)(PHYSICS_LAYER.BULLET|PHYSICS_LAYER.WEAPON);
     
     private float shake=0f;
 
@@ -35,7 +35,18 @@ public class Cage : KinematicMonster
         help=GetNode<Sprite>(nameof(help));
         help.Visible=false;
 
-        CollisionMask=4350u;
+        CollisionMask=(uint)
+        (
+            PHYSICS_LAYER.COLLIDEABLE|
+            PHYSICS_LAYER.WEAPON|
+            PHYSICS_LAYER.BULLET|
+            PHYSICS_LAYER.ENEMIE|
+            PHYSICS_LAYER.OBSTACLE|
+            PHYSICS_LAYER.BONUS|
+            PHYSICS_LAYER.PLATFORM|
+            PHYSICS_LAYER.LEVEL
+        );
+        
         COLLISION_MASK=CollisionMask;
         COLLISION_MASK_DAMAGE=COLLISION_MASK&~COLLISION_MASK_DAMAGE;
 
