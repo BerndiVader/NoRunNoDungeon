@@ -4,22 +4,17 @@ public class LeapGoblin : MoveableMonster
 {
     [Export] protected float STROLL_DISTANCE=80f;
     [Export] protected float FIGHT_DISTANCE=32f;
-    [Export] protected float OBSTACLE_HEIGHT=32f;
-
-    protected float OBSTACLE_JUMP_SPEED=>Mathf.Sqrt(2f*GRAVITY*OBSTACLE_HEIGHT);
-    [Export] protected float OBSTACLE_JUMP_FORWARD_SPEED=120f;
 
     protected float changeDistanceSqrd;
     protected float maxSpeed;
 
-    private RayCast2D playerCast2D;
-    private MonsterWeapon weapon;
     private CPUParticles2D aura;
-    
+    private MonsterWeapon weapon;
 
     public override void _Ready()
     {
         base._Ready();
+
         changeDistanceSqrd=STROLL_DISTANCE*STROLL_DISTANCE;
         maxSpeed=WALK_MAX_SPEED;
 
@@ -27,13 +22,10 @@ public class LeapGoblin : MoveableMonster
         animationPlayer.Connect("animation_started",this,nameof(OnAnimationPlayerStarts));
         animationPlayer.Connect("animation_finished",this,nameof(OnAnimationPlayerEnded));
 
-        playerCast2D=GetNode<RayCast2D>("PlayerCast");
-        playerCast2D.Enabled=true;
-
         aura=GetNode<CPUParticles2D>("Aura");
         aura.Emitting=false;
 
-        weapon=GetNode<MonsterWeapon>("KnifeMonster");
+        weapon=GetNode<MonsterWeapon>(nameof(MonsterWeapon));
         weapon._Init();
 
         SetSpawnFacing();
@@ -48,9 +40,9 @@ public class LeapGoblin : MoveableMonster
 
     protected override void Idle(float delta)
     {
-        if(DistanceSquaredToPlayer()<=changeDistanceSqrd&&!CanSeePlayer())
+        if(DistanceSquaredToPlayer()<=changeDistanceSqrd&&!CanSeeNode())
         {
-            if(CanSeePlayer(true))
+            if(CanSeeNode(Player.instance))
             {
                 FacePlayer();
                 velocity.y=-JUMP_SPEED*0.5f;
@@ -64,8 +56,8 @@ public class LeapGoblin : MoveableMonster
     protected override void Stroll(float delta)
     {
         bool playerOnFloor=Player.instance.IsOnFloor();
-        bool playerInSight=CanSeePlayer();
-        bool playerReachable=CanSeePlayer(true);
+        bool playerInSight=CanSeeNode();
+        bool playerReachable=CanSeeNode(Player.instance);
 
         if(onFloor&&!jumping&&!playerInSight&&CanLeapGap())
         {
@@ -108,9 +100,8 @@ public class LeapGoblin : MoveableMonster
         }
 
         maxSpeed=jumping?OBSTACLE_JUMP_FORWARD_SPEED*1.5f:(playerInSight?0f:WALK_MAX_SPEED*0.5f);
-        
-        Movement(delta,maxSpeed,false);
 
+        Movement(delta,maxSpeed,false);
     }
 
     protected override void Damage(float delta)
@@ -197,59 +188,14 @@ public class LeapGoblin : MoveableMonster
         staticBody.Position=FlipX(staticBody.Position);
         rayCast2D.Position=FlipX(rayCast2D.Position);
         rayCast2D.CastTo=FlipX(rayCast2D.CastTo);
-        playerCast2D.Position=FlipX(playerCast2D.Position);
-        playerCast2D.CastTo=FlipX(playerCast2D.CastTo);
+        playerCast.Position=FlipX(playerCast.Position);
+        playerCast.CastTo=FlipX(playerCast.CastTo);
         facing=Facing();
-    }
-
-    private bool CanSeePlayer(bool ignore=false)
-    {
-        if(!ignore)
-        {
-            return playerCast2D.IsColliding()&&playerCast2D.GetCollider() is Player;
-        }
-
-        Vector2 origin=playerCast2D.CastTo;
-        playerCast2D.CastTo=playerCast2D.ToLocal(Player.instance.GlobalPosition);
-        playerCast2D.ForceRaycastUpdate();
-        bool reachable=playerCast2D.GetCollider() is Player;
-        playerCast2D.CastTo=origin;
-        playerCast2D.ForceRaycastUpdate();
-        return reachable;
-    }
-
-    private bool CanReachObstacle()
-    {
-        if(!playerCast2D.IsColliding()
-            ||!(playerCast2D.GetCollider() is Node2D collider)
-            ||collider.GlobalPosition.DistanceSquaredTo(GlobalPosition)<=16f*16f)
-        {
-            return false;
-        }
-
-        Vector2 origin=playerCast2D.Position;
-        playerCast2D.Position=new Vector2(origin.x,-(OBSTACLE_HEIGHT+4f));
-        playerCast2D.ForceRaycastUpdate();
-        bool clear=!playerCast2D.IsColliding();
-        playerCast2D.Position=origin;
-        playerCast2D.ForceRaycastUpdate();
-        return clear;
     }
 
     private bool CanLeapGap()
     {
-        return !rayCast2D.IsColliding()&&(GroundAt(16f)||GroundAt(16f*2f));
-    }
-
-    private bool GroundAt(float offsetX)
-    {
-        Vector2 origin=rayCast2D.Position;
-        rayCast2D.Position=new Vector2(origin.x+Mathf.Sign(origin.x)*offsetX,origin.y);
-        rayCast2D.ForceRaycastUpdate();
-        bool ground=rayCast2D.IsColliding();
-        rayCast2D.Position=origin;
-        rayCast2D.ForceRaycastUpdate();
-        return ground;
+        return !rayCast2D.IsColliding()&&(HasGroundAt(16f)||HasGroundAt(16f*2f));
     }
 
 }

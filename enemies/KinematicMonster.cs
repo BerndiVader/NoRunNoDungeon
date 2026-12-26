@@ -123,8 +123,6 @@ public abstract class KinematicMonster : KinematicBody2D
 
         if(INTERACTABLE)
         {
-            //AddUserSignal(STATE.interact.ToString());
-            //Connect(STATE.interact.ToString(),this,nameof(OnInteract));
             staticBody.AddUserSignal(STATE.interact.ToString());
             staticBody.Connect(STATE.interact.ToString(),this,nameof(OnInteract));
         }

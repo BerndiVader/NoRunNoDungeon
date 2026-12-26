@@ -218,11 +218,11 @@ emitting = false
 amount = 10
 emission_rect_extents = Vector2( 5, 0 )
 
-[node name="KnifeMonster" parent="." instance=ExtResource( 2 )]
+[node name="MonsterWeapon" parent="." instance=ExtResource( 2 )]
 rotation = 0.261799
 
-[node name="PlayerCast" type="RayCast2D" parent="."]
+[node name="playerCast" type="RayCast2D" parent="."]
 cast_to = Vector2( 30, 0 )
 collision_mask = 4375
 
-[editable path="KnifeMonster"]
+[editable path="MonsterWeapon"]
